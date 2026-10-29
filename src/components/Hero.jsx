@@ -1,4 +1,7 @@
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from 'react-icons/fi';
+import { Suspense, lazy } from 'react';
+
+const ParticleGlobe = lazy(() => import('./ParticleGlobe'));
 
 const Hero = () => {
   const scrollTo = (id) => {
@@ -6,25 +9,16 @@ const Hero = () => {
   };
 
   return (
-    <section className="hero" id="hero">
-      {/* Floating geometric shapes */}
+    <section className="hero hero-split" id="hero">
+      {/* Subtle background shapes (kept, but reduced) */}
       <div className="hero-shapes">
         <div className="shape shape-1" />
         <div className="shape shape-2" />
-        <div className="shape shape-3" />
-        <div className="shape shape-4" />
-        <div className="shape shape-5" />
         <div className="shape shape-ring" />
         <div className="shape shape-ring-2" />
       </div>
 
-      {/* Particles */}
-      <div className="hero-particles">
-        {[...Array(12)].map((_, i) => (
-          <div key={i} className={`particle particle-${i + 1}`} />
-        ))}
-      </div>
-
+      {/* Left — text content */}
       <div className="hero-content">
         {/* Availability Badge */}
         <div className="hero-badge">
@@ -105,6 +99,16 @@ const Hero = () => {
           </div>
           <span>Explore Work</span>
         </div>
+      </div>
+
+      {/* Right — particle globe */}
+      <div className="hero-globe">
+        <Suspense fallback={<div className="globe-placeholder" />}>
+          <ParticleGlobe />
+        </Suspense>
+        {/* Decorative ring around the globe */}
+        <div className="globe-ring" />
+        <div className="globe-ring globe-ring-2" />
       </div>
     </section>
   );
