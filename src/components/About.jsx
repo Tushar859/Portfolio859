@@ -1,76 +1,67 @@
 import useCountUp from '../hooks/useCountUp';
-import useTilt from '../hooks/useTilt';
 
-const StatCard = ({ value, suffix = '', label }) => {
-  const numericValue = parseFloat(value);
-  const { count, ref } = useCountUp(numericValue, 2000);
-  const tilt = useTilt(8);
-
+const Stat = ({ value, suffix = '', label }) => {
+  const numeric = parseFloat(value);
+  const { count, ref } = useCountUp(numeric, 1800);
   return (
-    <div className="stat-card tilt-card" ref={ref} {...tilt}>
-      <span className="stat-value">
-        {value.includes('.') ? count.toFixed(2) : count}
-        {suffix}
+    <div className="about-stat" ref={ref}>
+      <span className="about-stat-val">
+        {value.includes('.') ? count.toFixed(2) : count}{suffix}
       </span>
-      <span className="stat-label">{label}</span>
+      <span className="about-stat-lbl">{label}</span>
     </div>
   );
 };
 
-const About = () => {
-  return (
-    <section className="about-section" id="about">
-      <div className="section-container animate-on-scroll">
-        <h2 className="section-title">
-          About <span className="text-gradient">Me</span>
-        </h2>
+const About = () => (
+  <section className="about-section" id="about">
+    <div className="section-container animate-on-scroll">
+      <div className="section-header">
+        <p className="section-num">01</p>
+        <div>
+          <h2 className="section-display">
+            ABOUT <span className="teal">ME</span>
+          </h2>
+        </div>
+        <p className="section-side-text" aria-hidden="true">DISCIPLINE<br />BUILDS<br />FREEDOM</p>
+      </div>
 
-        {/* Terminal-style card */}
+      <div className="about-grid">
+        {/* Terminal card */}
         <div className="terminal-card">
-          <div className="terminal-header">
+          <div className="terminal-bar">
             <div className="terminal-dots">
-              <span className="terminal-dot red" />
-              <span className="terminal-dot yellow" />
-              <span className="terminal-dot green" />
+              <span className="dot red" />
+              <span className="dot yellow" />
+              <span className="dot green" />
             </div>
-            <span className="terminal-title">tushar@portfolio ~ </span>
+            <span className="terminal-title">tushar@portfolio:~$ cat about.txt</span>
           </div>
           <div className="terminal-body">
-            <div className="terminal-line">
-              <span className="terminal-prompt">$</span>
-              <span className="terminal-command"> cat about.txt</span>
-            </div>
-            <div className="terminal-output">
-              <p>
-                I'm a passionate <span className="text-cyan">Computer Science (AI &amp; ML)</span> student at{' '}
-                <span className="text-cyan">Vellore Institute Of Technology</span> with a strong focus on{' '}
-                <span className="text-purple">full-stack development</span> and{' '}
-                <span className="text-pink">Generative AI</span>.
-              </p>
-              <p style={{ marginTop: '0.75rem' }}>
-                I love building intelligent applications that solve real-world problems
-                using the MERN stack and cutting-edge AI technologies like RAG,
-                LangChain, and LLMs. With 300+ DSA problems solved and hands-on
-                experience building AI-powered platforms, I'm constantly pushing the
-                boundaries of what's possible with code.
-              </p>
-            </div>
-            <div className="terminal-line" style={{ marginTop: '1rem' }}>
-              <span className="terminal-prompt">$</span>
-              <span className="terminal-cursor">█</span>
+            <p>
+              I'm Tushar Mishra, a prefinal year B.Tech student
+              in Computer Science &amp; Engineering (AI &amp; ML) at
+              Vellore Institute of Technology. I build full-stack
+              web applications and GenAI-powered products that
+              solve real problems.
+            </p>
+            <div className="terminal-cursor-line">
+              <span className="t-prompt">$</span>
+              <span className="t-cursor">_</span>
             </div>
           </div>
         </div>
 
+        {/* Stats */}
         <div className="about-stats">
-          <StatCard value="300" suffix="+" label="DSA Problems" />
-          <StatCard value="2" suffix="+" label="Projects Built" />
-          <StatCard value="8.56" label="CGPA" />
-          <StatCard value="2027" suffix="" label="Grad Year" />
+          <Stat value="300" suffix="+" label="DSA Problems" />
+          <Stat value="2" suffix="+" label="Projects Built" />
+          <Stat value="8.56" suffix="" label="CGPA" />
+          <Stat value="2027" suffix="" label="Graduation" />
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

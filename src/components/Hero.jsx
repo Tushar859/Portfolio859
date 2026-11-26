@@ -1,115 +1,83 @@
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from 'react-icons/fi';
 import { Suspense, lazy } from 'react';
+import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight, FiArrowDown } from 'react-icons/fi';
 
 const ParticleGlobe = lazy(() => import('./ParticleGlobe'));
 
 const Hero = () => {
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section className="hero hero-split" id="hero">
-      {/* Subtle background shapes (kept, but reduced) */}
-      <div className="hero-shapes">
-        <div className="shape shape-1" />
-        <div className="shape shape-2" />
-        <div className="shape shape-ring" />
-        <div className="shape shape-ring-2" />
-      </div>
+    <section className="hero" id="hero">
+      {/* Diagonal teal accent panel */}
+      <div className="hero-diagonal" aria-hidden="true" />
 
-      {/* Left — text content */}
-      <div className="hero-content">
-        {/* Availability Badge */}
-        <div className="hero-badge">
-          <span className="badge-dot" />
-          <span>Open to Software Developer Internships</span>
-        </div>
+      <div className="hero-inner">
+        {/* Left — text */}
+        <div className="hero-text">
+          <p className="hero-eyebrow">FULL-STACK DEVELOPER /<br />GENAI BUILDER</p>
 
-        {/* Main Heading */}
-        <h1 className="hero-name">
-          Hi, I'm <span className="hero-name-gradient">Tushar Mishra.</span>
-        </h1>
+          <h1 className="hero-name">
+            <span className="hero-name-line">TUSHAR</span>
+            <span className="hero-name-line">MISHRA</span>
+          </h1>
 
-        {/* Professional Title */}
-        <h2 className="hero-title">
-          Full-Stack Developer &amp; GenAI Builder
-        </h2>
+          <p className="hero-tagline">
+            ENGINEERING THE <span className="teal">NEXT DIMENSION.</span>
+          </p>
 
-        {/* Description */}
-        <p className="hero-description">
-          I build full-stack web applications and AI-powered products using the MERN stack, large language models, and retrieval-augmented generation.
-        </p>
+          <p className="hero-desc">
+            I build full-stack web applications and AI-powered products
+            using the MERN stack, large language models, and
+            retrieval-augmented generation.
+          </p>
 
-        {/* CTA Actions */}
-        <div className="hero-cta">
-          <button 
-            type="button"
-            className="btn btn-primary magnetic-btn" 
-            onClick={() => scrollTo('projects')}
-          >
-            <span>View Projects</span>
-            <FiArrowRight className="btn-icon" />
-            <span className="btn-shine" />
-          </button>
-          
-          <a 
-            href="/Tushar_Mishra_Resume.pdf" 
-            download="Tushar_Mishra_Resume.pdf"
-            className="btn btn-outline magnetic-btn hero-resume-btn"
-          >
-            <FiDownload className="btn-icon" />
-            <span>Download Resume</span>
-          </a>
-        </div>
-
-        {/* Social Links */}
-        <div className="social-links" style={{ marginTop: '2.5rem' }}>
-          <a 
-            href="https://github.com/Tushar859" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="social-link github" 
-            aria-label="GitHub"
-          >
-            <FiGithub />
-          </a>
-          <a 
-            href="https://www.linkedin.com/in/mishtrat859" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="social-link linkedin" 
-            aria-label="LinkedIn"
-          >
-            <FiLinkedin />
-          </a>
-          <a 
-            href="mailto:mishrat859@gmail.com" 
-            className="social-link" 
-            aria-label="Email"
-          >
-            <FiMail />
-          </a>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="scroll-indicator" onClick={() => scrollTo('about')}>
-          <div className="scroll-mouse">
-            <div className="scroll-wheel" />
+          <div className="hero-actions">
+            <button className="btn-teal" onClick={() => scrollTo('projects')}>
+              Explore Projects <FiArrowRight />
+            </button>
+            <a
+              href="/Tushar_Mishra_Resume.pdf"
+              download="Tushar_Mishra_Resume.pdf"
+              className="btn-outline"
+            >
+              Download Resume <FiDownload />
+            </a>
           </div>
-          <span>Explore Work</span>
+
+          <div className="hero-socials">
+            <a href="https://github.com/Tushar859" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FiGithub /> <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mishtrat859" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <FiLinkedin /> <span>LinkedIn</span>
+            </a>
+            <a href="mailto:mishrat859@gmail.com" aria-label="Email">
+              <FiMail /> <span>Mail</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right — particle globe */}
+        <div className="hero-globe">
+          <Suspense fallback={<div className="globe-fallback" />}>
+            <ParticleGlobe />
+          </Suspense>
         </div>
       </div>
 
-      {/* Right — particle globe */}
-      <div className="hero-globe">
-        <Suspense fallback={<div className="globe-placeholder" />}>
-          <ParticleGlobe />
-        </Suspense>
-        {/* Decorative ring around the globe */}
-        <div className="globe-ring" />
-        <div className="globe-ring globe-ring-2" />
+      {/* Far-right vertical labels */}
+      <div className="hero-side-labels" aria-hidden="true">
+        <span><strong>01</strong> IDEAS</span>
+        <span><strong>02</strong> BUILD</span>
+        <span><strong>03</strong> DEPLOY</span>
+        <span><strong>04</strong> IMPACT</span>
       </div>
+
+      {/* Scroll cue */}
+      <button className="hero-scroll" onClick={() => scrollTo('about')} aria-label="Scroll down">
+        <FiArrowDown />
+        <span>SCROLL TO EXPLORE</span>
+      </button>
     </section>
   );
 };

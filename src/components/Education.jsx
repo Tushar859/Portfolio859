@@ -1,49 +1,32 @@
-const educationData = [
-  {
-    year: '2023 – 2027 (Expected)',
-    institution: 'Vellore Institute Of Technology',
-    degree: 'B.Tech in Computer Science & Engineering (AIML)',
-    score: 'CGPA: 8.56',
-  },
-  {
-    year: '2020 – 2021',
-    institution: 'Divine Public School',
-    degree: 'Class XII – CBSE',
-    score: 'Percentage: 93.6%',
-  },
-  {
-    year: '2018 – 2019',
-    institution: "St. Joseph's School",
-    degree: 'Class X – CBSE',
-    score: 'Percentage: 85.6%',
-  },
+const data = [
+  { year: '2023 – 2027', inst: 'Vellore Institute of Technology', deg: 'B.Tech CSE (AI & ML)', score: 'CGPA: 8.56', current: true },
+  { year: '2020 – 2021', inst: 'Divine Public School', deg: 'Class XII', score: '93.6%' },
+  { year: '2018 – 2019', inst: "St. Joseph's School", deg: 'Class X', score: '85.6%' },
 ];
 
-const Education = () => {
-  return (
-    <section className="education-section" id="education">
-      <div className="section-container animate-on-scroll">
-        <h2 className="section-title">
-          My <span className="text-gradient">Education</span>
-        </h2>
-
-        <div className="timeline">
-          {educationData.map((item, index) => (
-            <div className="timeline-item" key={index}>
-              <div className="timeline-card">
-                <span className="timeline-date">{item.year}</span>
-                <h3 className="timeline-title">{item.institution}</h3>
-                <p className="timeline-subtitle">{item.degree}</p>
-                <p className="timeline-description">
-                  {item.score}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+const Education = () => (
+  <section className="education-section" id="education">
+    <div className="section-container animate-on-scroll">
+      <div className="section-header">
+        <p className="section-num">04</p>
+        <h2 className="section-display">EDUCATION</h2>
+        <p className="section-side-text" aria-hidden="true">LEARNING<br />EVOLVING<br />GROWING</p>
       </div>
-    </section>
-  );
-};
+
+      <div className="edu-timeline">
+        {data.map((e, i) => (
+          <div key={i} className={`edu-item${e.current ? ' edu-current' : ''}`}>
+            <div className="edu-dot" />
+            <div className="edu-card">
+              <span className="edu-year">{e.year}</span>
+              <h3 className="edu-inst">{e.inst}</h3>
+              <p className="edu-deg">{e.deg} — {e.score}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Education;

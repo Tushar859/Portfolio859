@@ -1,74 +1,96 @@
-import { FiGithub, FiExternalLink, FiFolder } from 'react-icons/fi';
-import useTilt from '../hooks/useTilt';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 const projects = [
   {
-    number: '01',
-    title: 'MediBot – AI Medical Chatbot',
+    num: '01',
+    title: 'MediBot',
     year: '2026',
-    description:
-      'A Streamlit medical chatbot using Retrieval-Augmented Generation (RAG) to answer questions from a medical encyclopedia PDF. Features PDF ingestion pipeline, semantic retrieval with FAISS, and LangChain\'s RetrievalQA chain with Groq-hosted Llama.',
-    tech: ['Python', 'Streamlit', 'LangChain', 'FAISS', 'Hugging Face', 'Groq API', 'Llama'],
-    github: '#',
+    subtitle: 'Medical PDF RAG Chatbot',
+    desc: 'Chat with medical reference PDFs using RAG, LangChain, FAISS and LLMs.',
+    tech: ['Python', 'LangChain', 'FAISS', 'Streamlit'],
     demo: '#',
+    github: 'https://github.com/Tushar859',
+    mockLabel: 'MediBot',
   },
   {
-    number: '02',
-    title: 'InterviewAI – AI Interview Prep',
+    num: '02',
+    title: 'InterviewAI',
     year: '2025',
-    description:
-      'AI-powered interview prep platform analyzing PDF resumes and job descriptions to generate personalized reports with job-match scores, questions, skill gap analysis, and preparation roadmaps. Includes ATS-friendly resume generation.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Gemini API', 'JWT', 'Puppeteer'],
-    github: '#',
+    subtitle: 'AI-Powered Interview Preparation',
+    desc: 'Resume & job description analysis, skill gap report, mock interviews and ATS-ready resumes.',
+    tech: ['React', 'Node.js', 'MongoDB', 'Gemini'],
     demo: '#',
+    github: 'https://github.com/Tushar859',
+    mockLabel: 'InterviewPrepAI',
   },
 ];
 
-const ProjectCard = ({ project, index }) => {
-  const tilt = useTilt(5);
+const MockUI = ({ label }) => (
+  <div className="project-mock">
+    <div className="mock-bar">
+      <span className="mock-dot" />
+      <span className="mock-dot" />
+      <span className="mock-dot" />
+    </div>
+    <div className="mock-body">
+      <div className="mock-sidebar" />
+      <div className="mock-main">
+        <div className="mock-line w80" />
+        <div className="mock-line w60" />
+        <div className="mock-line w90" />
+        <div className="mock-line w40" />
+        <p className="mock-label">{label}</p>
+      </div>
+    </div>
+  </div>
+);
 
-  return (
-    <div className="project-card tilt-card stagger-child" {...tilt}>
-      <div className="project-header">
-        <FiFolder className="project-icon" />
-        <div className="project-links">
-          <a href={project.github} className="project-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <FiGithub />
-          </a>
-          <a href={project.demo} className="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-            <FiExternalLink />
-          </a>
+const Projects = () => (
+  <section className="projects-section" id="projects">
+    <div className="section-container animate-on-scroll">
+      <div className="section-header">
+        <p className="section-num">02</p>
+        <div>
+          <h2 className="section-display">
+            FEATURED<br /><span className="teal">PROJECTS</span>
+          </h2>
+          <p className="section-sub">
+            AI-powered products that combine real-world utility with modern technology.
+          </p>
+          <a href="#projects" className="section-link">View all projects <FiArrowUpRight /></a>
         </div>
       </div>
-      <span className="project-number font-mono">#{project.number}</span>
-      <h3 className="project-title">{project.title}</h3>
-      <p className="project-year font-mono text-cyan" style={{ fontSize: '0.8rem', marginBottom: '0.75rem' }}>{project.year}</p>
-      <p className="project-description">{project.description}</p>
-      <div className="project-tech">
-        {project.tech.map((t) => (
-          <span className="tech-tag" key={t}>{t}</span>
+
+      <div className="projects-grid">
+        {projects.map((p) => (
+          <article key={p.num} className="project-card">
+            {/* Info half */}
+            <div className="project-info">
+              <div className="project-top-row">
+                <h3 className="project-title">{p.title}</h3>
+                <span className="project-year">{p.year}</span>
+              </div>
+              <p className="project-subtitle">{p.subtitle}</p>
+              <p className="project-desc">{p.desc}</p>
+              <div className="project-tags">
+                {p.tech.map((t) => (
+                  <span key={t} className="project-tag">{t}</span>
+                ))}
+              </div>
+              <div className="project-links">
+                <a href={p.demo} target="_blank" rel="noopener noreferrer">Live Demo <FiArrowUpRight /></a>
+                <a href={p.github} target="_blank" rel="noopener noreferrer">GitHub <FiArrowUpRight /></a>
+              </div>
+            </div>
+            {/* Mock screenshot */}
+            <div className="project-visual">
+              <MockUI label={p.mockLabel} />
+            </div>
+          </article>
         ))}
       </div>
-      <div className="card-glow-effect" />
     </div>
-  );
-};
-
-const Projects = () => {
-  return (
-    <section className="projects-section" id="projects">
-      <div className="section-container animate-on-scroll">
-        <h2 className="section-title">
-          My <span className="text-gradient">Projects</span>
-        </h2>
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.number} project={project} index={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+  </section>
+);
 
 export default Projects;
