@@ -7,7 +7,7 @@ const SUGGESTIONS = [
   'What has Tushar built with RAG?',
   'Tell me about InterviewAI',
   "What's his tech stack?",
-  'Is he open to SDE roles?',
+  'Is he a fit for SDE or GenAI roles?',
 ];
 
 const WELCOME = {

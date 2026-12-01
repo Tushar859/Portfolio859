@@ -59,7 +59,7 @@ const Contact = () => {
             <p className="eyebrow">Contact</p>
             <h2 className="contact-title">Let's build something <span className="serif grad-text">together.</span></h2>
             <p className="contact-copy">
-              Hiring for a Software Development Engineer role, or have a GenAI idea you want built?
+              Hiring for an SDE or GenAI engineer role, or have an AI idea you want built?
               My inbox is open. I usually reply within a day.
             </p>
             <div className="email-row">

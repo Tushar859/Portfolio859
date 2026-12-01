@@ -39,7 +39,7 @@ const About = () => (
               I'm a final-year <strong>B.Tech CSE (AI and ML)</strong> student at
               <strong> VIT Bhopal</strong>. I build and deploy <strong>full-stack web apps</strong> and
               <strong> GenAI products</strong> with React, Node.js, MongoDB and LLM APIs, and I'm
-              looking for a <strong>Software Development Engineer</strong> role.
+              looking for <strong>SDE</strong> and <strong>GenAI engineer</strong> roles.
             </p>
           </div>
           <div className="meta">
@@ -57,7 +57,7 @@ const About = () => (
         <div className="card b-focus reveal" style={{ '--d': '100ms' }}>
           <p className="card-title">WHAT I'M DOING NOW</p>
           <div className="focus-list">
-            <div className="focus-item"><i /> Looking for a Software Development Engineer role</div>
+            <div className="focus-item"><i /> Looking for SDE and GenAI engineer roles</div>
             <div className="focus-item"><i /> Building GenAI products with RAG and LLMs</div>
             <div className="focus-item"><i /> Deploying full-stack apps on Vercel, Render and AWS</div>
           </div>

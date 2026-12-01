@@ -39,7 +39,7 @@ const Hero = () => {
           <div>
             <div className="status-badge fade-up" style={{ '--d': '100ms' }}>
               <span className="status-dot" />
-              Open to Software Development Engineer roles
+              Open to SDE and GenAI engineer roles
             </div>
 
             <p className="hero-hello fade-up" style={{ '--d': '200ms' }}>

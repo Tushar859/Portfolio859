@@ -13,7 +13,7 @@ export const KNOWLEDGE = `
 - Resume: downloadable from the "Download resume" button on the portfolio (/Tushar_Mishra_Resume.pdf)
 
 ## Summary
-Final-year Computer Science student (AI & ML specialization) with hands-on experience building and deploying full-stack and GenAI applications using React, Node.js, MongoDB and LLM APIs. Seeking a Software Development Engineer (SDE) role.
+Final-year Computer Science student (AI & ML specialization) with hands-on experience building and deploying full-stack and GenAI applications using React, Node.js, MongoDB and LLM APIs. Seeking Software Development Engineer (SDE) and GenAI / AI engineer roles.
 
 ## Education
 - Vellore Institute of Technology (VIT), Bhopal, Madhya Pradesh — B.Tech in Computer Science and Engineering (Specialization in AI & ML), 2023 – 2027 (expected). CGPA: 8.61.
