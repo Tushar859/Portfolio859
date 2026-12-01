@@ -1,11 +1,15 @@
+import { FiArrowUp } from 'react-icons/fi';
+
 const Footer = () => (
   <footer className="footer">
-    <div className="footer-inner">
-      <span className="footer-brand">TM.</span>
-      <p>Designed &amp; Built by Tushar Mishra &copy; {new Date().getFullYear()}</p>
-      <a href="#hero" onClick={(e) => { e.preventDefault(); document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }); }}>
-        &uarr; Back to top
-      </a>
+    <div className="container">
+      <div className="footer-big" aria-hidden="true">TUSHAR</div>
+      <div className="footer-inner">
+        <span>© {new Date().getFullYear()} Tushar Mishra. Designed and built from scratch.</span>
+        <a href="#hero" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          Back to top <FiArrowUp style={{ verticalAlign: '-2px' }} />
+        </a>
+      </div>
     </div>
   </footer>
 );

@@ -1,27 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const ScrollProgress = () => {
-  const [progress, setProgress] = useState(0);
+  const bar = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
-  return (
-    <div className="scroll-progress-container">
-      <div
-        className="scroll-progress-bar"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
-  );
+  return <div ref={bar} className="scroll-progress" style={{ transform: 'scaleX(0)' }} aria-hidden="true" />;
 };
 
 export default ScrollProgress;

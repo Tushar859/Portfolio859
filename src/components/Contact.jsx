@@ -1,100 +1,99 @@
 import { useState } from 'react';
-import { FiSend, FiCheckCircle, FiAlertCircle, FiLoader, FiArrowUpRight } from 'react-icons/fi';
+import { FiSend, FiCheckCircle, FiAlertCircle, FiLoader, FiCopy, FiCheck } from 'react-icons/fi';
+import { socials } from './Hero';
+
+const EMAIL = 'mishrat859@gmail.com';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState({ submitting: false, success: false, error: false, message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: false, message: '' });
-
+  const copyEmail = async () => {
     try {
-      const response = await fetch('https://formsubmit.co/ajax/mishrat859@gmail.com', {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setStatus({ state: 'sending', message: '' });
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `New Message from Portfolio (${formData.name})`,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `New message from portfolio (${form.name})`,
           _template: 'table',
           _captcha: 'false',
         }),
       });
-      const result = await response.json();
-
-      if (response.ok && (result.success === 'true' || result.success === true || result.message)) {
-        setStatus({
-          submitting: false, success: true, error: false,
-          message: 'Message delivered! Thank you for reaching out.',
-        });
-        setFormData({ name: '', email: '', message: '' });
+      const result = await res.json();
+      if (res.ok && (result.success === 'true' || result.success === true)) {
+        setStatus({ state: 'ok', message: "Message sent. I'll get back to you soon." });
+        setForm({ name: '', email: '', message: '' });
       } else {
-        throw new Error(result.message || 'Unable to submit form');
+        throw new Error(result.message || 'Unable to send');
       }
     } catch {
-      setStatus({
-        submitting: false, success: false, error: true,
-        message: 'Could not send directly. Please email me at mishrat859@gmail.com!',
-      });
+      setStatus({ state: 'err', message: `Couldn't send that. Email me directly at ${EMAIL}.` });
     }
   };
 
+  const sending = status.state === 'sending';
+
   return (
-    <section className="contact-section" id="contact">
-      <div className="section-container animate-on-scroll">
-        <div className="section-header">
-          <p className="section-num">06</p>
+    <section className="section" id="contact">
+      <div className="container">
+        <div className="card contact-card reveal">
           <div>
-            <h2 className="section-display">
-              GET IN <span className="teal">TOUCH</span>
-            </h2>
-          </div>
-          <p className="section-side-text" aria-hidden="true">IDEAS<br />COLLAB<br />CREATE</p>
-        </div>
-
-        <div className="contact-grid">
-          <div className="contact-left">
-            <p>
-              Have a project, opportunity or just want to say hi?
-              I'd love to hear from you.
+            <p className="eyebrow">Contact</p>
+            <h2 className="contact-title">Let's build something <span className="serif grad-text">together.</span></h2>
+            <p className="contact-copy">
+              Hiring for a Software Development Engineer role, or have a GenAI idea you want built?
+              My inbox is open. I usually reply within a day.
             </p>
+            <div className="email-row">
+              <button className="btn btn-ghost email-btn" onClick={copyEmail} aria-live="polite">
+                {copied ? <><FiCheck /> Copied!</> : <><FiCopy /> {EMAIL}</>}
+              </button>
+            </div>
+            <div className="contact-socials">
+              {socials.map(({ icon: Icon, label, href }) => (
+                <a key={label} className="icon-btn" href={href} aria-label={label}
+                   target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            {status.success && (
-              <div className="form-alert success">
-                <FiCheckCircle /> <span>{status.message}</span>
-              </div>
-            )}
-            {status.error && (
-              <div className="form-alert error">
-                <FiAlertCircle /> <span>{status.message}</span>
-              </div>
-            )}
-
-            <div className="form-group">
-              <label htmlFor="name">Your Name</label>
-              <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={status.submitting} />
+          <form className="form" onSubmit={onSubmit}>
+            {status.state === 'ok' && <div className="alert ok" role="status"><FiCheckCircle /> {status.message}</div>}
+            {status.state === 'err' && <div className="alert err" role="alert"><FiAlertCircle /> {status.message}</div>}
+            <div className="field">
+              <input id="name" name="name" placeholder=" " value={form.name} onChange={onChange} required disabled={sending} autoComplete="name" />
+              <label htmlFor="name">Your name</label>
             </div>
-            <div className="form-group">
-              <label htmlFor="email">Your Email</label>
-              <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={status.submitting} />
+            <div className="field">
+              <input id="email" name="email" type="email" placeholder=" " value={form.email} onChange={onChange} required disabled={sending} autoComplete="email" />
+              <label htmlFor="email">Your email</label>
             </div>
-            <div className="form-group">
-              <label htmlFor="message">Your Message</label>
-              <textarea id="message" name="message" rows="4" value={formData.message} onChange={handleChange} placeholder="Tell me about your project..." required disabled={status.submitting} />
+            <div className="field">
+              <textarea id="message" name="message" placeholder=" " rows="5" value={form.message} onChange={onChange} required disabled={sending} />
+              <label htmlFor="message">What would you like to build?</label>
             </div>
-
-            <button type="submit" className="btn-teal btn-submit" disabled={status.submitting}>
-              {status.submitting ? (
-                <><FiLoader className="spin" /> Sending...</>
-              ) : (
-                <>Send Message <FiArrowUpRight /></>
-              )}
+            <button type="submit" className="btn btn-primary" disabled={sending}>
+              {sending ? <><FiLoader className="spin" /> Sending…</> : <>Send message <FiSend /></>}
             </button>
           </form>
         </div>
