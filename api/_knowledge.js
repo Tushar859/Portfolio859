@@ -43,11 +43,10 @@ Tech: React.js (React 19), Vite, Node.js, Express.js, MongoDB, Mongoose, Google 
 
 ### MediBot — AI medical chatbot using RAG (2026)
 Live demo: https://medibot-rag-assistant.streamlit.app
-Tech: Python, Streamlit, LangChain, FAISS, Hugging Face, Sentence Transformers, Groq API, Llama
+Tech: Python, Streamlit, LangChain, FAISS, Hugging Face, Sentence Transformers, Groq API
 - Retrieval-Augmented Generation (RAG) chatbot that answers medical questions from a medical encyclopedia PDF, grounding responses in retrieved source passages.
 - Ingestion pipeline with LangChain PyPDFLoader and recursive chunking (500-character chunks, 50-character overlap); Sentence Transformers embeddings indexed in FAISS for top-3 semantic retrieval.
-- LangChain RetrievalQA chain with a Groq-hosted Llama model and a context-focused prompt to ground answers in the retrieved text.
-- Shows source documents beside each answer, keeps chat history with Streamlit session state, caches the FAISS vector store, and top-3 retrieval was tested on sample medical queries.
+- LangChain RetrievalQA chain with a Groq-hosted LLM and a context-focused prompt to ground answers in the retrieved text.- Shows source documents beside each answer, keeps chat history with Streamlit session state, caches the FAISS vector store, and top-3 retrieval was tested on sample medical queries.
 
 ### This portfolio
 Built from scratch with React and Vite, custom CSS animations and a canvas-based skills network. Includes this AI assistant, which runs on a Vercel serverless function calling an open-weight LLM through the Groq API, grounded in Tushar's resume.
